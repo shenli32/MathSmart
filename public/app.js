@@ -11,6 +11,9 @@ const practiceQuestion = document.querySelector("#practice-question");
 const practiceInput = document.querySelector("#practice-answer");
 const practiceResult = document.querySelector("#practice-result");
 const companionStatus = document.querySelector("#companion-status");
+const selectedPetArt = document.querySelector("#selected-pet-art");
+const selectedPetName = document.querySelector("#selected-pet-name");
+const selectedPetMessage = document.querySelector("#selected-pet-message");
 let recognition = null;
 let practiceAnswer = null;
 let practiceHint = "";
@@ -28,6 +31,11 @@ document.querySelectorAll(".pet-choice").forEach(button => button.addEventListen
     choice.classList.toggle("selected", selected);
     choice.setAttribute("aria-pressed", String(selected));
   });
+  const petName = button.dataset.pet[0].toUpperCase() + button.dataset.pet.slice(1);
+  selectedPetArt.className = `selected-pet-art ${button.dataset.pet}-animal`;
+  selectedPetArt.innerHTML = button.querySelector(".animal").innerHTML;
+  selectedPetName.textContent = petName;
+  selectedPetMessage.textContent = `Your ${button.dataset.pet} is ready to learn!`;
   companionStatus.textContent = `Your ${button.dataset.pet} is ready to learn!`;
 }));
 
