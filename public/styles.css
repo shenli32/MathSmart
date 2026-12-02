@@ -57,9 +57,9 @@ button:focus-visible, input:focus-visible { outline: 4px solid #8ac7ff99; outlin
 .pet-gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
 .pet-choice { display: grid; place-items: center; gap: 7px; border: 2px solid #eee6f4; border-radius: 18px; padding: 12px 8px; color: var(--ink); background: #fff; font-weight: 900; transition: transform .15s, border-color .15s, background .15s; }
 .pet-choice:hover, .pet-choice.selected { transform: translateY(-2px); border-color: var(--purple); background: #f1edff; }
-.animal { display: block; width: 86px; height: 72px; }
-.animal svg { width: 100%; height: 100%; fill: none; stroke: #7655d9; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
-.dog-animal svg { fill: #e5b27d; stroke: #9e633d; }.cat-animal svg { fill: #e4a9c8; stroke: #a65e8b; }.bunny-animal svg { fill: #f2e5dc; stroke: #b79b93; }
-.hamster-animal svg { fill: #e8b36f; stroke: #b8783e; }.turtle-animal svg { fill: #72c49a; stroke: #3e8f6a; }.fox-animal svg { fill: #e8864e; stroke: #ad5835; }
+.animal { display: grid; place-items: center; width: 86px; height: 72px; padding: 4px; border-radius: 50%; background: #fff4c9; box-shadow: 0 6px 0 #e7dcae, 0 10px 16px #5a527522; }
+.animal svg { width: 100%; height: 100%; fill: none; stroke: #7655d9; stroke-width: 4.5; stroke-linecap: round; stroke-linejoin: round; }
+.dog-animal { background: #ffe2bd; }.dog-animal svg { fill: #e5b27d; stroke: #85512f; }.cat-animal { background: #ffe0f1; }.cat-animal svg { fill: #e4a9c8; stroke: #914d78; }.bunny-animal { background: #f8edeb; }.bunny-animal svg { fill: #f2e5dc; stroke: #a6847b; }
+.hamster-animal { background: #ffe9bf; }.hamster-animal svg { fill: #e8b36f; stroke: #a96b35; }.turtle-animal { background: #d8f6db; }.turtle-animal svg { fill: #72c49a; stroke: #347a58; }.fox-animal { background: #ffe0c4; }.fox-animal svg { fill: #e8864e; stroke: #95472c; }
 .companion-status { margin: 15px 0 0; color: var(--muted); font-weight: 800; text-align: center; }
 @media (max-width: 650px) { .pet-gallery { gap: 7px; }.pet-choice { padding-inline: 4px; }.animal { width: 72px; height: 62px; } }
