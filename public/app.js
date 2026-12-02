@@ -1,6 +1,7 @@
 const mathQuestion = document.querySelector("#math-question");
 const mathSubmit = document.querySelector("#math-submit");
 const voiceButton = document.querySelector("#voice-button");
+const voiceLabel = document.querySelector("#voice-label");
 const stopVoiceButton = document.querySelector("#stop-voice");
 const mathStatus = document.querySelector("#math-status");
 const mathAnswer = document.querySelector("#math-answer");
@@ -13,6 +14,13 @@ const companionStatus = document.querySelector("#companion-status");
 let recognition = null;
 let practiceAnswer = null;
 let practiceHint = "";
+
+function setMicState(listening) {
+  voiceButton.classList.toggle("listening", listening);
+  voiceButton.setAttribute("aria-pressed", String(listening));
+  voiceButton.setAttribute("aria-label", listening ? "Microphone on. Stop listening" : "Microphone off. Start listening");
+  voiceLabel.textContent = listening ? "On" : "Off";
+}
 
 document.querySelectorAll(".pet-choice").forEach(button => button.addEventListener("click", () => {
   document.querySelectorAll(".pet-choice").forEach(choice => {
@@ -129,8 +137,9 @@ function listenForMath() {
   recognition.onresult = event => {
     mathQuestion.value = Array.from(event.results).map(result => result[0].transcript).join("");
   };
-  recognition.onerror = () => { voiceButton.disabled = false; setMathStatus("I could not hear that. Check microphone permission or type the problem.", true); };
-  recognition.onend = () => { voiceButton.disabled = false; if (mathQuestion.value.trim()) setMathStatus("I heard you. Press Explain with a hint!"); };
+  recognition.onerror = () => { voiceButton.disabled = false; setMicState(false); setMathStatus("I could not hear that. Check microphone permission or type the problem.", true); };
+  recognition.onend = () => { voiceButton.disabled = false; setMicState(false); if (mathQuestion.value.trim()) setMathStatus("I heard you. Press Explain with a hint!"); };
+  setMicState(true);
   recognition.start();
 }
 
