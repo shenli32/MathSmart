@@ -10,6 +10,12 @@ const practiceCard = document.querySelector("#practice-card");
 const practiceQuestion = document.querySelector("#practice-question");
 const practiceInput = document.querySelector("#practice-answer");
 const practiceResult = document.querySelector("#practice-result");
+const gameCard = document.querySelector("#game-card");
+const gameQuestion = document.querySelector("#game-question");
+const gameAnswerInput = document.querySelector("#game-answer");
+const gameSubmit = document.querySelector("#game-submit");
+const gameReplay = document.querySelector("#game-replay");
+const gameResult = document.querySelector("#game-result");
 const companionStatus = document.querySelector("#companion-status");
 const selectedPetArt = document.querySelector("#selected-pet-art");
 const selectedPetName = document.querySelector("#selected-pet-name");
@@ -23,6 +29,14 @@ try { chosenPetName = localStorage.getItem("mathsmart-pet-name") || ""; } catch 
 let recognition = null;
 let practiceAnswer = null;
 let practiceHint = "";
+let correctStreak = 0;
+let gameStep = 0;
+let gameScore = 0;
+const gameQuestions = [
+  { question: "What is 3 + 4?", answer: 7 },
+  { question: "What is 10 − 6?", answer: 4 },
+  { question: "What is 2 × 5?", answer: 10 },
+];
 
 function showPetEmoji(pet, target) {
   target.innerHTML = `<span class="animal-emoji" aria-hidden="true">${petEmojis[pet]}</span>`;
@@ -129,12 +143,55 @@ function checkPracticeAnswer() {
     return;
   }
   if (Number(practiceInput.value) === practiceAnswer) {
-    practiceResult.textContent = "Correct! Great work!";
+    correctStreak += 1;
+    practiceResult.textContent = correctStreak >= 3 ? "Correct! You earned a 3-question streak!" : `Correct! Streak: ${correctStreak}/3`;
     practiceResult.className = "practice-result success";
+    if (correctStreak >= 3) startGame();
   } else {
+    correctStreak = 0;
     practiceResult.textContent = "Not yet. Try again or ask for a hint.";
     practiceResult.className = "practice-result error";
   }
+}
+
+function showGameQuestion() {
+  gameQuestion.textContent = gameQuestions[gameStep].question;
+  gameAnswerInput.value = "";
+  gameAnswerInput.focus();
+}
+
+function startGame() {
+  gameStep = 0;
+  gameScore = 0;
+  gameResult.textContent = "Game started!";
+  gameResult.className = "game-result";
+  gameCard.hidden = false;
+  showGameQuestion();
+}
+
+function checkGameAnswer() {
+  if (!gameAnswerInput.value.trim()) {
+    gameResult.textContent = "Type an answer first.";
+    gameResult.className = "game-result error";
+    return;
+  }
+  if (Number(gameAnswerInput.value) !== gameQuestions[gameStep].answer) {
+    gameResult.textContent = "Not quite. Try this game question again.";
+    gameResult.className = "game-result error";
+    return;
+  }
+  gameScore += 1;
+  gameStep += 1;
+  if (gameStep === gameQuestions.length) {
+    gameQuestion.textContent = "You won Number Dash!";
+    gameResult.textContent = `Amazing! You got ${gameScore} game questions right.`;
+    gameResult.className = "game-result success";
+    gameAnswerInput.value = "";
+    return;
+  }
+  gameResult.textContent = `Great! ${gameScore}/${gameQuestions.length} correct.`;
+  gameResult.className = "game-result success";
+  showGameQuestion();
 }
 
 async function askMathQuestion() {
@@ -195,3 +252,6 @@ document.querySelector("#show-hint").addEventListener("click", () => {
   practiceResult.className = "practice-result hint-text";
 });
 practiceInput.addEventListener("keydown", event => { if (event.key === "Enter") checkPracticeAnswer(); });
+gameSubmit.addEventListener("click", checkGameAnswer);
+gameReplay.addEventListener("click", startGame);
+gameAnswerInput.addEventListener("keydown", event => { if (event.key === "Enter") checkGameAnswer(); });

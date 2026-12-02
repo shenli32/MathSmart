@@ -60,6 +60,14 @@
         <div class="practice-input-row"><input id="practice-answer" inputmode="numeric" placeholder="Type your answer" aria-label="Your practice answer"><button class="practice-button check-button" id="check-practice" type="button">Check</button><button class="practice-button hint-button" id="show-hint" type="button">Show me a hint</button></div>
         <p class="practice-result" id="practice-result" role="status" aria-live="polite"></p>
       </div>
+      <div class="game-card" id="game-card" hidden>
+        <p class="eyebrow">Streak reward</p>
+        <h3>Number Dash</h3>
+        <p class="game-intro">You got three questions right! Solve three quick questions to win the game.</p>
+        <p class="game-question" id="game-question"></p>
+        <div class="game-input-row"><input id="game-answer" inputmode="numeric" placeholder="Type your answer" aria-label="Your game answer"><button class="practice-button check-button" id="game-submit" type="button">Check game answer</button><button class="practice-button hint-button" id="game-replay" type="button">Replay game</button></div>
+        <p class="game-result" id="game-result" role="status" aria-live="polite"></p>
+      </div>
     </section>
   </main>
   <script src="app.js"></script>
