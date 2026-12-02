@@ -125,7 +125,8 @@ async function askMathQuestion() {
     speakMath(body.answer);
     setMathStatus("Your hint is ready. Try the next step yourself!");
   } catch (error) {
-    setMathStatus(error.message || "Please check the connection and try again.", true);
+    const isConnectionError = error instanceof TypeError || /failed to fetch|load failed|network/i.test(error.message || "");
+    setMathStatus(isConnectionError ? "MathSmart cannot reach the helper. Open http://127.0.0.1:3000/ and try again." : (error.message || "Please check the connection and try again."), true);
   } finally {
     mathSubmit.disabled = false;
     voiceButton.disabled = false;
