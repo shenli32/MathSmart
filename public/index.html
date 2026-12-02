@@ -50,9 +50,9 @@
         <input id="math-question" autocomplete="off" placeholder="Example: What is 24 ÷ 6?" aria-label="Your math question">
         <button class="voice-button" id="voice-button" type="button" aria-label="Microphone off. Start listening" aria-pressed="false"><span class="mic-mark" aria-hidden="true">MIC</span><span id="voice-label">Off</span></button>
       </div>
-      <div class="math-actions"><button class="button" id="math-submit" type="button">Explain with a hint</button><button class="quiet-button" id="stop-voice" type="button">Stop reading</button></div>
+      <div class="math-actions"><button class="button" id="math-submit" type="button">Hear a hint</button><button class="quiet-button" id="stop-voice" type="button">Stop reading</button></div>
       <p class="math-status" id="math-status" role="status" aria-live="polite">Press the microphone and say a math problem.</p>
-      <div class="math-answer" id="math-answer" hidden><h3>Here’s a hint</h3><p id="math-answer-text"></p></div>
+      <div class="math-answer" id="math-answer" hidden><h3 id="math-answer-title">Here’s a hint</h3><p id="math-answer-text"></p><button class="button steps-button" id="show-steps" type="button" hidden>Show me the steps</button></div>
       <div class="practice-card" id="practice-card" hidden>
         <p class="eyebrow">Your turn</p>
         <h3>Here is a question for you!</h3>

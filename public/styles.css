@@ -75,3 +75,4 @@ button:focus-visible, input:focus-visible { outline: 4px solid #8ac7ff99; outlin
 .companion-status { margin: 15px 0 0; color: var(--muted); font-weight: 800; text-align: center; }
 .selected-pet-art .animal-emoji { position: relative; z-index: 1; font-size: 7rem; }
 @media (max-width: 650px) { .pet-gallery { gap: 7px; }.pet-choice { padding-inline: 4px; }.animal { width: 72px; height: 62px; } }
+.steps-button { margin-top: 14px; }

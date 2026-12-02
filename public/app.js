@@ -5,7 +5,9 @@ const voiceLabel = document.querySelector("#voice-label");
 const stopVoiceButton = document.querySelector("#stop-voice");
 const mathStatus = document.querySelector("#math-status");
 const mathAnswer = document.querySelector("#math-answer");
+const mathAnswerTitle = document.querySelector("#math-answer-title");
 const mathAnswerText = document.querySelector("#math-answer-text");
+const showSteps = document.querySelector("#show-steps");
 const practiceCard = document.querySelector("#practice-card");
 const practiceQuestion = document.querySelector("#practice-question");
 const practiceInput = document.querySelector("#practice-answer");
@@ -30,6 +32,7 @@ try { chosenPetName = localStorage.getItem("mathsmart-pet-name") || ""; } catch 
 let recognition = null;
 let practiceAnswer = null;
 let practiceHint = "";
+let currentMathQuestion = "";
 let correctStreak = 0;
 let gameStep = 0;
 let gameScore = 0;
@@ -195,32 +198,58 @@ function checkGameAnswer() {
   showGameQuestion();
 }
 
+async function requestMathHelp(mode) {
+  const response = await fetch(askUrl, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ question: currentMathQuestion, mode }),
+  });
+  const body = await response.json().catch(() => ({}));
+  if (!response.ok || body.error) throw new Error(body.error?.message || "The math helper could not answer right now.");
+  return body.answer;
+}
+
 async function askMathQuestion() {
   const question = mathQuestion.value.trim();
   if (!question) { setMathStatus("Say or type a math question first.", true); return; }
+  currentMathQuestion = question;
   mathSubmit.disabled = true;
   voiceButton.disabled = true;
+  showSteps.hidden = true;
   mathAnswer.hidden = true;
-  setMathStatus("Thinking about your math question…");
+  setMathStatus("Thinking of a helpful hint…");
   try {
-    const response = await fetch(askUrl, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ question }),
-    });
-    const body = await response.json().catch(() => ({}));
-    if (!response.ok || body.error) throw new Error(body.error?.message || "The math helper could not answer right now.");
-    mathAnswerText.textContent = body.answer;
+    const hint = await requestMathHelp("hint");
+    mathAnswerTitle.textContent = "Here’s a hint";
+    mathAnswerText.textContent = hint;
     mathAnswer.hidden = false;
-    makePracticeQuestion(question);
-    speakMath(body.answer);
-    setMathStatus("Your hint is ready. Try the next step yourself!");
+    showSteps.hidden = false;
+    speakMath(hint);
+    setMathStatus("Your hint is ready. Try the next step yourself, or show the steps.");
   } catch (error) {
     const isConnectionError = error instanceof TypeError || /failed to fetch|load failed|network/i.test(error.message || "");
     setMathStatus(isConnectionError ? "MathSmart cannot reach the helper. Start the local server, then try again." : (error.message || "Please check the connection and try again."), true);
   } finally {
     mathSubmit.disabled = false;
     voiceButton.disabled = false;
+  }
+}
+
+async function showMathSteps() {
+  showSteps.disabled = true;
+  setMathStatus("Preparing the small steps…");
+  try {
+    const steps = await requestMathHelp("steps");
+    mathAnswerTitle.textContent = "Small steps";
+    mathAnswerText.textContent = steps;
+    showSteps.hidden = true;
+    makePracticeQuestion(currentMathQuestion);
+    speakMath(steps);
+    setMathStatus("The steps are ready. Now try the practice question.");
+  } catch (error) {
+    setMathStatus(error.message || "Please try showing the steps again.", true);
+  } finally {
+    showSteps.disabled = false;
   }
 }
 
@@ -245,6 +274,7 @@ function listenForMath() {
 
 voiceButton.addEventListener("click", listenForMath);
 mathSubmit.addEventListener("click", askMathQuestion);
+showSteps.addEventListener("click", showMathSteps);
 stopVoiceButton.addEventListener("click", stopMathSpeech);
 mathQuestion.addEventListener("keydown", event => { if (event.key === "Enter") askMathQuestion(); });
 document.querySelector("#check-practice").addEventListener("click", checkPracticeAnswer);

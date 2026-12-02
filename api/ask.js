@@ -7,7 +7,7 @@ module.exports = async function handler(request, response) {
   }
 
   try {
-    const answer = await askMath(request.body?.question);
+    const answer = await askMath(request.body?.question, request.body?.mode);
     return response.status(200).json({ answer });
   } catch (error) {
     logErrorFix(error);

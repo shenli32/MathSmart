@@ -57,7 +57,7 @@ async function askOpenAI(question) {
   return answer;
 }
 
-async function askMath(question) {
+async function askMath(question, mode = "steps") {
   if (typeof question !== "string" || !question.trim()) {
     const error = new Error("Please say a math question first.");
     error.fix = "Use the microphone button and ask one math question.";
@@ -68,7 +68,26 @@ async function askMath(question) {
     error.fix = "Ask a shorter math question.";
     throw error;
   }
-  return askOpenAI(question.trim());
+  const cleanQuestion = question.trim();
+  if (mode === "hint") return makeSafeHint(cleanQuestion);
+  return askOpenAI(cleanQuestion, "steps");
+}
+
+function makeSafeHint(question) {
+  const topic = question.toLowerCase();
+  if (topic.includes("divide") || topic.includes("division") || topic.includes("÷") || topic.includes("/")) {
+    return "Think about making equal groups. Ask yourself how many groups fit into the starting amount.";
+  }
+  if (topic.includes("multiply") || topic.includes("multiplication") || topic.includes("times") || topic.includes("×")) {
+    return "Think of equal groups. You can add the same amount again and again to model the groups.";
+  }
+  if (topic.includes("subtract") || topic.includes("minus") || topic.includes("difference") || topic.includes("−")) {
+    return "Start with the bigger amount and count backward one step at a time.";
+  }
+  if (topic.includes("fraction") || topic.includes("percent") || topic.includes("percentage")) {
+    return "Look for the whole and the part. Draw or split the whole into equal pieces first.";
+  }
+  return "Find the two amounts, start with the first one, and count on the second amount in small steps.";
 }
 
 module.exports = { askMath, safeError, logErrorFix };

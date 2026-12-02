@@ -49,7 +49,7 @@ const server = http.createServer(async (request, response) => {
   if (request.method === "POST" && request.url === "/api/ask") {
     try {
       const body = JSON.parse(await readBody(request));
-      const answer = await askMath(body.question);
+      const answer = await askMath(body.question, body.mode);
       return sendJson(response, 200, { answer });
     } catch (error) {
       logErrorFix(error);
