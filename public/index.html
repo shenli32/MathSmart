@@ -21,6 +21,16 @@
       <div class="sparkle" aria-hidden="true"></div>
     </section>
 
+    <section class="card companion-card" aria-labelledby="companion-title">
+      <div class="section-heading"><span class="section-icon companion-icon" aria-hidden="true">★</span><div><p class="eyebrow">Choose a study friend</p><h2 id="companion-title">Pick your pet</h2></div></div>
+      <div class="pet-gallery" role="group" aria-label="Choose a study pet">
+        <button class="pet-choice selected" data-pet="dog" type="button" aria-pressed="true"><span class="animal dog-animal" aria-hidden="true"><svg viewBox="0 0 120 100"><path d="M34 28 17 17l4 31M86 28l17-11-4 31"/><path d="M30 35c0-18 60-18 60 0v35c0 18-12 26-30 26S30 88 30 70z"/><circle cx="49" cy="54" r="4"/><circle cx="71" cy="54" r="4"/><path d="M54 70q6 6 12 0"/></svg></span><strong>Dog</strong></button>
+        <button class="pet-choice" data-pet="cat" type="button" aria-pressed="false"><span class="animal cat-animal" aria-hidden="true"><svg viewBox="0 0 120 100"><path d="M27 38 22 12l24 16c9-4 19-4 28 0l24-16-5 26"/><path d="M27 38c0-18 66-18 66 0v32c0 18-14 26-33 26S27 88 27 70z"/><circle cx="48" cy="55" r="4"/><circle cx="72" cy="55" r="4"/><path d="M55 70q5 5 10 0M27 68 8 63m19 12L8 78m85-10 19-5m-19 12 19 3"/></svg></span><strong>Cat</strong></button>
+        <button class="pet-choice" data-pet="bunny" type="button" aria-pressed="false"><span class="animal bunny-animal" aria-hidden="true"><svg viewBox="0 0 120 100"><path d="M43 31C29 16 32 2 41 4c11 2 10 18 10 27m28 0c0-9-1-25 10-27 9-2 12 12-2 27"/><path d="M30 40c0-16 60-16 60 0v29c0 18-13 27-30 27S30 87 30 69z"/><circle cx="49" cy="57" r="4"/><circle cx="71" cy="57" r="4"/><path d="M54 71q6 6 12 0"/></svg></span><strong>Bunny</strong></button>
+      </div>
+      <p class="companion-status" id="companion-status" role="status" aria-live="polite">Your dog is ready to learn!</p>
+    </section>
+
     <section class="card math-card" aria-labelledby="math-title">
       <div class="section-heading"><span class="section-icon math-icon" aria-hidden="true">+</span><div><p class="eyebrow">MathSmart helper</p><h2 id="math-title">Ask a math question</h2></div></div>
       <p class="math-intro">Say a problem out loud or type it below. You will get helpful steps without being handed the answer.</p>

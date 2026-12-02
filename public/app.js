@@ -9,9 +9,19 @@ const practiceCard = document.querySelector("#practice-card");
 const practiceQuestion = document.querySelector("#practice-question");
 const practiceInput = document.querySelector("#practice-answer");
 const practiceResult = document.querySelector("#practice-result");
+const companionStatus = document.querySelector("#companion-status");
 let recognition = null;
 let practiceAnswer = null;
 let practiceHint = "";
+
+document.querySelectorAll(".pet-choice").forEach(button => button.addEventListener("click", () => {
+  document.querySelectorAll(".pet-choice").forEach(choice => {
+    const selected = choice === button;
+    choice.classList.toggle("selected", selected);
+    choice.setAttribute("aria-pressed", String(selected));
+  });
+  companionStatus.textContent = `Your ${button.dataset.pet} is ready to learn!`;
+}));
 
 function setMathStatus(message, error = false) {
   mathStatus.textContent = message;
