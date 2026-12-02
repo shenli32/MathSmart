@@ -14,9 +14,17 @@ const companionStatus = document.querySelector("#companion-status");
 const selectedPetArt = document.querySelector("#selected-pet-art");
 const selectedPetName = document.querySelector("#selected-pet-name");
 const selectedPetMessage = document.querySelector("#selected-pet-message");
+const petEmojis = { dog: "🐶", cat: "🐱", bunny: "🐰", hamster: "🐹", turtle: "🐢", fox: "🦊", owl: "🦉", penguin: "🐧", frog: "🐸", parrot: "🦜" };
 let recognition = null;
 let practiceAnswer = null;
 let practiceHint = "";
+
+function showPetEmoji(pet, target) {
+  target.innerHTML = `<span class="animal-emoji" aria-hidden="true">${petEmojis[pet]}</span>`;
+}
+
+document.querySelectorAll(".pet-choice").forEach(button => showPetEmoji(button.dataset.pet, button.querySelector(".animal")));
+showPetEmoji("dog", selectedPetArt);
 
 function setMicState(listening) {
   voiceButton.classList.toggle("listening", listening);
@@ -33,7 +41,7 @@ document.querySelectorAll(".pet-choice").forEach(button => button.addEventListen
   });
   const petName = button.dataset.pet[0].toUpperCase() + button.dataset.pet.slice(1);
   selectedPetArt.className = `selected-pet-art ${button.dataset.pet}-animal`;
-  selectedPetArt.innerHTML = button.querySelector(".animal").innerHTML;
+  showPetEmoji(button.dataset.pet, selectedPetArt);
   selectedPetName.textContent = petName;
   selectedPetMessage.textContent = `Your ${button.dataset.pet} is ready to learn!`;
   companionStatus.textContent = `Your ${button.dataset.pet} is ready to learn!`;
