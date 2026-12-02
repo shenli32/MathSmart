@@ -1,7 +1,7 @@
 After each save point, push it to GitHub.
 OpenAI model with “luna” in its name: gpt-5.6-luna
 The AI key comes from getKey().
-Saves on this computer only for now.
+The math helper does not need a pet or game data. The question and answer stay on the page for now.
 
 ## How to run
 Run `./start.sh`, then open http://127.0.0.1:3000 in a browser.
@@ -35,8 +35,8 @@ To put it online, import this GitHub repository into Vercel and set these Projec
 
 No other Vercel setting is required. The Vercel project should use the repository root and the included `vercel.json`; Vercel will use its built-in Node.js runtime for `api/ask.js`.
 
-## MathSmart static website
-The front page is now MathSmart: a kid-friendly Tamagotchi-style pet game with a math helper in `public/`. It uses only HTML, CSS, and JavaScript. The root `index.html` opens the game for GitHub Pages. The pet name, pet type, coins, happiness, and energy are saved in the browser with localStorage. No library or build tool is needed for the pet game.
+## MathSmart website
+The front page is now MathSmart, a simple math helper in `public/`. The Tamagotchi pet game was removed. It uses only HTML, CSS, and JavaScript. The page can still work as a static front end, with the AI request sent to the server-only `/api/ask` route when the local server or Vercel is running.
 
 The MathSmart page includes a voice helper. It uses the browser microphone and speech synthesis, and sends the question to the server-only `/api/ask` route so the AI key stays off the page. The typing box is the fallback when voice input is unavailable. Pet artwork is CSS-drawn, with no emoji characters.
 The AI math response is coached into 2–4 short steps followed by a “Try it” line, so the student can work through the problem instead of only seeing a one-line result.
