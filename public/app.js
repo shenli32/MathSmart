@@ -14,7 +14,12 @@ const companionStatus = document.querySelector("#companion-status");
 const selectedPetArt = document.querySelector("#selected-pet-art");
 const selectedPetName = document.querySelector("#selected-pet-name");
 const selectedPetMessage = document.querySelector("#selected-pet-message");
+const petNameInput = document.querySelector("#pet-name-input");
+const savePetName = document.querySelector("#save-pet-name");
 const petEmojis = { dog: "🐶", cat: "🐱", bunny: "🐰", hamster: "🐹", turtle: "🐢", fox: "🦊", owl: "🦉", penguin: "🐧", frog: "🐸", parrot: "🦜" };
+let chosenPet = "dog";
+let chosenPetName = "";
+try { chosenPetName = localStorage.getItem("mathsmart-pet-name") || ""; } catch (error) { chosenPetName = ""; }
 let recognition = null;
 let practiceAnswer = null;
 let practiceHint = "";
@@ -23,8 +28,17 @@ function showPetEmoji(pet, target) {
   target.innerHTML = `<span class="animal-emoji" aria-hidden="true">${petEmojis[pet]}</span>`;
 }
 
+function updatePetNameDisplay() {
+  const label = chosenPet[0].toUpperCase() + chosenPet.slice(1);
+  selectedPetName.textContent = chosenPetName || label;
+  selectedPetMessage.textContent = chosenPetName ? `${chosenPetName} the ${label} is ready to learn!` : `Your ${chosenPet} is ready to learn!`;
+  companionStatus.textContent = selectedPetMessage.textContent;
+}
+
 document.querySelectorAll(".pet-choice").forEach(button => showPetEmoji(button.dataset.pet, button.querySelector(".animal")));
 showPetEmoji("dog", selectedPetArt);
+petNameInput.value = chosenPetName;
+updatePetNameDisplay();
 
 function setMicState(listening) {
   voiceButton.classList.toggle("listening", listening);
@@ -40,12 +54,23 @@ document.querySelectorAll(".pet-choice").forEach(button => button.addEventListen
     choice.setAttribute("aria-pressed", String(selected));
   });
   const petName = button.dataset.pet[0].toUpperCase() + button.dataset.pet.slice(1);
+  chosenPet = button.dataset.pet;
   selectedPetArt.className = `selected-pet-art ${button.dataset.pet}-animal`;
   showPetEmoji(button.dataset.pet, selectedPetArt);
-  selectedPetName.textContent = petName;
-  selectedPetMessage.textContent = `Your ${button.dataset.pet} is ready to learn!`;
-  companionStatus.textContent = `Your ${button.dataset.pet} is ready to learn!`;
+  selectedPetName.textContent = chosenPetName || petName;
+  updatePetNameDisplay();
 }));
+
+function savePetNameValue() {
+  const name = petNameInput.value.trim().replace(/[^a-zA-Z0-9 '!?.-]/g, "").slice(0, 18);
+  if (!name) { companionStatus.textContent = "Type a name first."; return; }
+  chosenPetName = name;
+  try { localStorage.setItem("mathsmart-pet-name", chosenPetName); } catch (error) { /* Browser storage may be unavailable in private mode. */ }
+  updatePetNameDisplay();
+}
+
+savePetName.addEventListener("click", savePetNameValue);
+petNameInput.addEventListener("keydown", event => { if (event.key === "Enter") savePetNameValue(); });
 
 function setMathStatus(message, error = false) {
   mathStatus.textContent = message;
