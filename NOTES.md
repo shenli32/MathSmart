@@ -36,7 +36,7 @@ To put it online, import this GitHub repository into Vercel and set these Projec
 No other Vercel setting is required. The Vercel project should use the repository root and the included `vercel.json`; Vercel will use its built-in Node.js runtime for `api/ask.js`.
 
 ## MathSmart website
-The front page is now MathSmart, a simple math helper in `public/` with optional study pets. The old Tamagotchi care-and-coins game was removed. Students can choose a Dog, Cat, or Bunny companion, but the pets do not control the math helper. It uses only HTML, CSS, and JavaScript. The AI request is sent to the server-only `/api/ask` route when the local server or Vercel is running.
+The front page is now MathSmart, a simple math helper in `public/` with optional study pets. The old Tamagotchi care-and-coins game was removed. Students can choose a Dog, Cat, Bunny, Hamster, Turtle, or Fox companion, but the pets do not control the math helper. It uses only HTML, CSS, and JavaScript. The AI request is sent to the server-only `/api/ask` route when the local server or Vercel is running.
 
 The MathSmart page includes a voice helper. It uses the browser microphone and speech synthesis, and sends the question to the server-only `/api/ask` route so the AI key stays off the page. The typing box is the fallback when voice input is unavailable. Pet artwork is CSS-drawn, with no emoji characters.
 The AI math response is coached into 2–4 short steps followed by a “Try it” line, so the student can work through the problem instead of only seeing a one-line result.
