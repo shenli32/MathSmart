@@ -14,7 +14,7 @@ const MIME_TYPES = {
 };
 
 function sendJson(response, status, body) {
-  response.writeHead(status, { "Content-Type": "application/json; charset=utf-8" });
+  response.writeHead(status, { "Content-Type": "application/json; charset=utf-8", "Access-Control-Allow-Origin": "null", "Access-Control-Allow-Headers": "Content-Type", "Access-Control-Allow-Methods": "POST, OPTIONS" });
   response.end(JSON.stringify(body));
 }
 
@@ -42,6 +42,10 @@ function readBody(request) {
 }
 
 const server = http.createServer(async (request, response) => {
+  if (request.method === "OPTIONS") {
+    response.writeHead(204, { "Access-Control-Allow-Origin": "null", "Access-Control-Allow-Headers": "Content-Type", "Access-Control-Allow-Methods": "POST, OPTIONS" });
+    return response.end();
+  }
   if (request.method === "POST" && request.url === "/api/ask") {
     try {
       const body = JSON.parse(await readBody(request));

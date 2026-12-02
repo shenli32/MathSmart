@@ -16,6 +16,7 @@ const gameAnswerInput = document.querySelector("#game-answer");
 const gameSubmit = document.querySelector("#game-submit");
 const gameReplay = document.querySelector("#game-replay");
 const gameResult = document.querySelector("#game-result");
+const askUrl = window.location.protocol === "file:" ? "http://127.0.0.1:3000/api/ask" : "/api/ask";
 const companionStatus = document.querySelector("#companion-status");
 const selectedPetArt = document.querySelector("#selected-pet-art");
 const selectedPetName = document.querySelector("#selected-pet-name");
@@ -202,7 +203,7 @@ async function askMathQuestion() {
   mathAnswer.hidden = true;
   setMathStatus("Thinking about your math question…");
   try {
-    const response = await fetch("/api/ask", {
+    const response = await fetch(askUrl, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ question }),
@@ -216,7 +217,7 @@ async function askMathQuestion() {
     setMathStatus("Your hint is ready. Try the next step yourself!");
   } catch (error) {
     const isConnectionError = error instanceof TypeError || /failed to fetch|load failed|network/i.test(error.message || "");
-    setMathStatus(isConnectionError ? "MathSmart cannot reach the helper. Open http://127.0.0.1:3000/ and try again." : (error.message || "Please check the connection and try again."), true);
+    setMathStatus(isConnectionError ? "MathSmart cannot reach the helper. Start the local server, then try again." : (error.message || "Please check the connection and try again."), true);
   } finally {
     mathSubmit.disabled = false;
     voiceButton.disabled = false;
