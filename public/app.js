@@ -188,11 +188,19 @@ function startGame() {
   gameScore = 0;
   gameResult.textContent = "Game started!";
   gameResult.className = "game-result";
+  gameAnswerInput.disabled = false;
+  gameSubmit.disabled = false;
+  gameReplay.textContent = "Replay game";
   gameCard.hidden = false;
   showGameQuestion();
 }
 
 function checkGameAnswer() {
+  if (gameStep >= gameQuestions.length) {
+    gameResult.textContent = "You already won! Press Play again to restart.";
+    gameResult.className = "game-result success";
+    return;
+  }
   if (!gameAnswerInput.value.trim()) {
     gameResult.textContent = "Type an answer first.";
     gameResult.className = "game-result error";
@@ -210,6 +218,9 @@ function checkGameAnswer() {
     gameResult.textContent = `Amazing! You got ${gameScore} game questions right.`;
     gameResult.className = "game-result success";
     gameAnswerInput.value = "";
+    gameAnswerInput.disabled = true;
+    gameSubmit.disabled = true;
+    gameReplay.textContent = "Play again";
     return;
   }
   gameResult.textContent = `Great! ${gameScore}/${gameQuestions.length} correct.`;
