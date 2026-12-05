@@ -9,6 +9,7 @@ Run `./start.sh`, then open http://127.0.0.1:3000 in a browser.
 ## What’s done
 - Version 1: voice math questions, spoken answers, small-step explanations, and practice problems.
 - Typed fallback: students can type a math problem and submit it when talking out loud does not work.
+- Practice mode gives a new similar question after each correct answer.
 - The AI key stays on the server and is loaded only through `getKey()`.
 - Browser progress uses localStorage.
 

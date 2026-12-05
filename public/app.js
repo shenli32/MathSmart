@@ -32,6 +32,7 @@ try { chosenPetName = localStorage.getItem("mathsmart-pet-name") || ""; } catch 
 let recognition = null;
 let practiceAnswer = null;
 let practiceHint = "";
+let practiceRound = 0;
 let currentMathQuestion = "";
 let correctStreak = 0;
 let gameStep = 0;
@@ -111,28 +112,42 @@ function stopMathSpeech() {
 
 function makePracticeQuestion(originalQuestion) {
   const topic = originalQuestion.toLowerCase();
-  let question;
+  let questions;
   if (topic.includes("divide") || topic.includes("division") || topic.includes("÷") || topic.includes("/")) {
-    practiceAnswer = 6;
-    practiceHint = "Think about how many groups of 4 fit into 24.";
-    question = "What is 24 ÷ 4?";
+    questions = [
+      ["What is 24 ÷ 4?", 6, "Think about how many groups of 4 fit into 24."],
+      ["What is 18 ÷ 3?", 6, "Think about how many groups of 3 fit into 18."],
+      ["What is 20 ÷ 5?", 4, "Think about how many groups of 5 fit into 20."],
+    ];
   } else if (topic.includes("multiply") || topic.includes("multiplication") || topic.includes("times") || topic.includes("×")) {
-    practiceAnswer = 24;
-    practiceHint = "Add 6 four times, or think of 6 groups of 4.";
-    question = "What is 6 × 4?";
+    questions = [
+      ["What is 6 × 4?", 24, "Add 6 four times, or think of 6 groups of 4."],
+      ["What is 3 × 7?", 21, "Think of 3 groups of 7."],
+      ["What is 5 × 8?", 40, "Think of 5 groups of 8."],
+    ];
   } else if (topic.includes("subtract") || topic.includes("minus") || topic.includes("difference")) {
-    practiceAnswer = 7;
-    practiceHint = "Start at 15 and count backward 8 spaces.";
-    question = "What is 15 − 8?";
+    questions = [
+      ["What is 15 − 8?", 7, "Start at 15 and count backward 8 spaces."],
+      ["What is 14 − 6?", 8, "Start at 14 and count backward 6 spaces."],
+      ["What is 18 − 9?", 9, "Start at 18 and count backward 9 spaces."],
+    ];
   } else if (topic.includes("percent") || topic.includes("percentage")) {
-    practiceAnswer = 20;
-    practiceHint = "Twenty percent means 20 out of every 100.";
-    question = "What is 20% of 100?";
+    questions = [
+      ["What is 20% of 100?", 20, "Twenty percent means 20 out of every 100."],
+      ["What is 10% of 50?", 5, "Ten percent means 10 out of every 100."],
+      ["What is 50% of 20?", 10, "Fifty percent means half of the whole."],
+    ];
   } else {
-    practiceAnswer = 13;
-    practiceHint = "Put the two numbers together and count on from 8.";
-    question = "What is 8 + 5?";
+    questions = [
+      ["What is 8 + 5?", 13, "Put the two numbers together and count on from 8."],
+      ["What is 7 + 8?", 15, "Start at 7 and count on 8 more."],
+      ["What is 12 + 5?", 17, "Start at 12 and count on 5 more."],
+    ];
   }
+  const [question, answer, hint] = questions[practiceRound % questions.length];
+  practiceRound += 1;
+  practiceAnswer = answer;
+  practiceHint = hint;
   practiceQuestion.textContent = question;
   practiceInput.value = "";
   practiceResult.textContent = "";
@@ -151,6 +166,10 @@ function checkPracticeAnswer() {
     practiceResult.textContent = correctStreak >= 3 ? "Correct! You earned a 3-question streak!" : `Correct! Streak: ${correctStreak}/3`;
     practiceResult.className = "practice-result success";
     if (correctStreak >= 3) startGame();
+    else {
+      makePracticeQuestion(currentMathQuestion);
+      practiceResult.textContent += " Here is your next question.";
+    }
   } else {
     correctStreak = 0;
     practiceResult.textContent = "Not yet. Try again or ask for a hint.";
@@ -213,6 +232,8 @@ async function askMathQuestion() {
   const question = mathQuestion.value.trim();
   if (!question) { setMathStatus("Say or type a math question first.", true); return; }
   currentMathQuestion = question;
+  practiceRound = 0;
+  correctStreak = 0;
   mathSubmit.disabled = true;
   voiceButton.disabled = true;
   showSteps.hidden = true;
