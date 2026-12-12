@@ -42,6 +42,21 @@ const gameQuestions = [
   { question: "What is 10 − 6?", answer: 4 },
   { question: "What is 2 × 5?", answer: 10 },
 ];
+const numberWords = {
+  zero: 0, one: 1, two: 2, three: 3, four: 4, five: 5,
+  six: 6, seven: 7, eight: 8, nine: 9, ten: 10,
+  eleven: 11, twelve: 12, thirteen: 13, fourteen: 14, fifteen: 15,
+  sixteen: 16, seventeen: 17, eighteen: 18, nineteen: 19, twenty: 20,
+};
+
+function parseAnswer(value) {
+  const cleaned = String(value).trim().toLowerCase()
+    .replace(/[,\s]/g, "")
+    .replace(/[−–—]/g, "-");
+  if (!cleaned) return NaN;
+  if (/^-?\d+(\.\d+)?$/.test(cleaned)) return Number(cleaned);
+  return numberWords[cleaned.replace(/-/g, " ")] ?? NaN;
+}
 
 function showPetEmoji(pet, target) {
   target.innerHTML = `<span class="animal-emoji" aria-hidden="true">${petEmojis[pet]}</span>`;
@@ -161,7 +176,7 @@ function checkPracticeAnswer() {
     practiceResult.className = "practice-result error";
     return;
   }
-  if (Number(practiceInput.value) === practiceAnswer) {
+  if (parseAnswer(practiceInput.value) === practiceAnswer) {
     correctStreak += 1;
     practiceResult.textContent = correctStreak >= 3 ? "Correct! You earned a 3-question streak!" : `Correct! Streak: ${correctStreak}/3`;
     practiceResult.className = "practice-result success";
@@ -207,7 +222,7 @@ function checkGameAnswer() {
     gameResult.className = "game-result error";
     return;
   }
-  if (Number(gameAnswerInput.value) !== gameQuestions[gameStep].answer) {
+  if (parseAnswer(gameAnswerInput.value) !== gameQuestions[gameStep].answer) {
     gameResult.textContent = "Not quite. Try this game question again.";
     gameResult.className = "game-result error";
     return;
