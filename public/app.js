@@ -190,6 +190,7 @@ function startGame() {
   gameResult.className = "game-result";
   gameAnswerInput.disabled = false;
   gameSubmit.disabled = false;
+  gameReplay.hidden = true;
   gameReplay.textContent = "Replay game";
   gameCard.hidden = false;
   showGameQuestion();
@@ -220,6 +221,7 @@ function checkGameAnswer() {
     gameAnswerInput.value = "";
     gameAnswerInput.disabled = true;
     gameSubmit.disabled = true;
+    gameReplay.hidden = false;
     gameReplay.textContent = "Play again";
     return;
   }
