@@ -11,6 +11,7 @@ Run `./start.sh`, then open http://127.0.0.1:3000 in a browser.
 - Typed fallback: students can type a math problem and submit it when talking out loud does not work.
 - Practice mode gives a new similar question after each correct answer.
 - Number Dash can be restarted with its Play again button after a win.
+- Hints recognize common math words and symbols so the hint matches the question better.
 - The AI key stays on the server and is loaded only through `getKey()`.
 - Browser progress uses localStorage.
 

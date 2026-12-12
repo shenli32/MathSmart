@@ -75,19 +75,23 @@ async function askMath(question, mode = "steps") {
 
 function makeSafeHint(question) {
   const topic = question.toLowerCase();
-  if (topic.includes("divide") || topic.includes("division") || topic.includes("÷") || topic.includes("/")) {
+  const hasAny = (...words) => words.some(word => topic.includes(word));
+  if (hasAny("divide", "divided", "division", "quotient", "equally", "÷", "/")) {
     return "Think about making equal groups. Ask yourself how many groups fit into the starting amount.";
   }
-  if (topic.includes("multiply") || topic.includes("multiplication") || topic.includes("times") || topic.includes("×")) {
+  if (hasAny("multiply", "multiplied", "multiplication", "times", "groups of", "each", "product", "×", "*")) {
     return "Think of equal groups. You can add the same amount again and again to model the groups.";
   }
-  if (topic.includes("subtract") || topic.includes("minus") || topic.includes("difference") || topic.includes("−")) {
+  if (hasAny("subtract", "subtracted", "subtraction", "minus", "difference", "take away", "fewer", "less", "left", "−")) {
     return "Start with the bigger amount and count backward one step at a time.";
   }
-  if (topic.includes("fraction") || topic.includes("percent") || topic.includes("percentage")) {
+  if (hasAny("fraction", "numerator", "denominator", "half", "quarter", "percent", "percentage", "%")) {
     return "Look for the whole and the part. Draw or split the whole into equal pieces first.";
   }
-  return "Find the two amounts, start with the first one, and count on the second amount in small steps.";
+  if (hasAny("add", "added", "addition", "plus", "sum", "total", "altogether", "combined", "+")) {
+    return "Put the amounts together. Start with the first number and count on the second number in small steps.";
+  }
+  return "Look for the numbers and the math action. Tell me whether you are putting together, taking away, making groups, or sharing equally.";
 }
 
 module.exports = { askMath, safeError, logErrorFix };
