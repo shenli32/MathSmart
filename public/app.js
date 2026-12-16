@@ -213,6 +213,10 @@ function checkPracticeAnswer() {
 function showEggChoices() {
   currentGameQuestion = null;
   gameChoiceBox.hidden = false;
+  gameEggChoices.forEach((choice, index) => {
+    choice.classList.remove("selected");
+    choice.querySelector(".dash-number").textContent = gameLevels[gameStep][index].number;
+  });
   gameChoiceLabel.textContent = `Round ${gameStep + 1}: choose a way to go.`;
   gamePathStatus.textContent = "Your egg will land on a number.";
   gameQuestion.hidden = true;
@@ -224,6 +228,7 @@ function showEggChoices() {
 
 function chooseGamePath(event) {
   const eggIndex = Number(event.currentTarget.dataset.egg);
+  gameEggChoices.forEach(choice => choice.classList.toggle("selected", choice === event.currentTarget));
   currentGameQuestion = gameLevels[gameStep][eggIndex];
   gameChoiceBox.hidden = true;
   gamePathStatus.textContent = `Your egg landed on ${currentGameQuestion.number}!`;
