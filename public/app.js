@@ -213,8 +213,10 @@ function checkPracticeAnswer() {
 function showEggChoices() {
   currentGameQuestion = null;
   gameChoiceBox.hidden = false;
+  gameChoiceBox.classList.remove("running");
   gameEggChoices.forEach((choice, index) => {
     choice.classList.remove("selected");
+    choice.disabled = false;
     choice.querySelector(".dash-number").textContent = gameLevels[gameStep][index].number;
   });
   gameChoiceLabel.textContent = `Round ${gameStep + 1}: choose a way to go.`;
@@ -230,13 +232,20 @@ function chooseGamePath(event) {
   const eggIndex = Number(event.currentTarget.dataset.egg);
   gameEggChoices.forEach(choice => choice.classList.toggle("selected", choice === event.currentTarget));
   currentGameQuestion = gameLevels[gameStep][eggIndex];
-  gameChoiceBox.hidden = true;
-  gamePathStatus.textContent = `Your egg landed on ${currentGameQuestion.number}!`;
-  gameQuestion.textContent = currentGameQuestion.question;
-  gameQuestion.hidden = false;
-  gameInputRow.hidden = false;
-  gameAnswerInput.value = "";
-  gameAnswerInput.focus();
+  gameEggChoices.forEach(choice => { choice.disabled = true; });
+  gameChoiceBox.classList.add("running");
+  gamePathStatus.textContent = "Your egg is racing down the path…";
+  gameQuestion.hidden = true;
+  gameInputRow.hidden = true;
+  window.setTimeout(() => {
+    gameChoiceBox.classList.remove("running");
+    gamePathStatus.textContent = `Your egg landed on ${currentGameQuestion.number}!`;
+    gameQuestion.textContent = currentGameQuestion.question;
+    gameQuestion.hidden = false;
+    gameInputRow.hidden = false;
+    gameAnswerInput.value = "";
+    gameAnswerInput.focus();
+  }, 850);
 }
 
 function startGame() {
