@@ -13,6 +13,10 @@ const practiceQuestion = document.querySelector("#practice-question");
 const practiceInput = document.querySelector("#practice-answer");
 const practiceResult = document.querySelector("#practice-result");
 const gameCard = document.querySelector("#game-card");
+const gameChoiceBox = document.querySelector("#game-choice-box");
+const gameChoiceLabel = document.querySelector("#game-choice-label");
+const gamePathStatus = document.querySelector("#game-path-status");
+const gameInputRow = document.querySelector("#game-input-row");
 const gameQuestion = document.querySelector("#game-question");
 const gameAnswerInput = document.querySelector("#game-answer");
 const gameSubmit = document.querySelector("#game-submit");
@@ -37,11 +41,25 @@ let currentMathQuestion = "";
 let correctStreak = 0;
 let gameStep = 0;
 let gameScore = 0;
-const gameQuestions = [
-  { question: "What is 3 + 4?", answer: 7 },
-  { question: "What is 10 − 6?", answer: 4 },
-  { question: "What is 2 × 5?", answer: 10 },
+const gameLevels = [
+  [
+    { number: 3, question: "What is 1 + 2?", answer: 3 },
+    { number: 5, question: "What is 2 + 3?", answer: 5 },
+    { number: 7, question: "What is 4 + 3?", answer: 7 },
+  ],
+  [
+    { number: 4, question: "What is 2 × 2?", answer: 4 },
+    { number: 6, question: "What is 3 × 2?", answer: 6 },
+    { number: 8, question: "What is 4 × 2?", answer: 8 },
+  ],
+  [
+    { number: 2, question: "What is 6 − 4?", answer: 2 },
+    { number: 5, question: "What is 9 − 4?", answer: 5 },
+    { number: 9, question: "What is 12 − 3?", answer: 9 },
+  ],
 ];
+const gameEggChoices = document.querySelectorAll(".egg-choice");
+let currentGameQuestion = null;
 const numberWords = {
   zero: 0, one: 1, two: 2, three: 3, four: 4, five: 5,
   six: 6, seven: 7, eight: 8, nine: 9, ten: 10,
@@ -192,8 +210,26 @@ function checkPracticeAnswer() {
   }
 }
 
-function showGameQuestion() {
-  gameQuestion.textContent = gameQuestions[gameStep].question;
+function showEggChoices() {
+  currentGameQuestion = null;
+  gameChoiceBox.hidden = false;
+  gameChoiceLabel.textContent = `Round ${gameStep + 1}: choose a way to go.`;
+  gamePathStatus.textContent = "Your egg will land on a number.";
+  gameQuestion.hidden = true;
+  gameInputRow.hidden = true;
+  gameAnswerInput.value = "";
+  gameAnswerInput.disabled = false;
+  gameSubmit.disabled = false;
+}
+
+function chooseGamePath(event) {
+  const eggIndex = Number(event.currentTarget.dataset.egg);
+  currentGameQuestion = gameLevels[gameStep][eggIndex];
+  gameChoiceBox.hidden = true;
+  gamePathStatus.textContent = `Your egg landed on ${currentGameQuestion.number}!`;
+  gameQuestion.textContent = currentGameQuestion.question;
+  gameQuestion.hidden = false;
+  gameInputRow.hidden = false;
   gameAnswerInput.value = "";
   gameAnswerInput.focus();
 }
@@ -203,16 +239,25 @@ function startGame() {
   gameScore = 0;
   gameResult.textContent = "Game started!";
   gameResult.className = "game-result";
+  gameChoiceBox.hidden = false;
+  gamePathStatus.textContent = "";
+  gameQuestion.hidden = true;
+  gameInputRow.hidden = true;
   gameAnswerInput.disabled = false;
   gameSubmit.disabled = false;
   gameReplay.hidden = true;
   gameReplay.textContent = "Replay game";
   gameCard.hidden = false;
-  showGameQuestion();
+  showEggChoices();
 }
 
 function checkGameAnswer() {
-  if (gameStep >= gameQuestions.length) {
+  if (!currentGameQuestion) {
+    gameResult.textContent = "Pick an egg path first.";
+    gameResult.className = "game-result error";
+    return;
+  }
+  if (gameStep >= gameLevels.length) {
     gameResult.textContent = "You already won! Press Play again to restart.";
     gameResult.className = "game-result success";
     return;
@@ -222,27 +267,29 @@ function checkGameAnswer() {
     gameResult.className = "game-result error";
     return;
   }
-  if (parseAnswer(gameAnswerInput.value) !== gameQuestions[gameStep].answer) {
+  if (parseAnswer(gameAnswerInput.value) !== currentGameQuestion.answer) {
     gameResult.textContent = "Not quite. Try this game question again.";
     gameResult.className = "game-result error";
     return;
   }
   gameScore += 1;
   gameStep += 1;
-  if (gameStep === gameQuestions.length) {
+  if (gameStep === gameLevels.length) {
     gameQuestion.textContent = "You won Number Dash!";
     gameResult.textContent = `Amazing! You got ${gameScore} game questions right.`;
     gameResult.className = "game-result success";
     gameAnswerInput.value = "";
     gameAnswerInput.disabled = true;
     gameSubmit.disabled = true;
+    gameChoiceBox.hidden = true;
+    gamePathStatus.textContent = "You found all three numbers!";
     gameReplay.hidden = false;
     gameReplay.textContent = "Play again";
     return;
   }
-  gameResult.textContent = `Great! ${gameScore}/${gameQuestions.length} correct.`;
+  gameResult.textContent = `Great! ${gameScore}/${gameLevels.length} correct. Pick another egg.`;
   gameResult.className = "game-result success";
-  showGameQuestion();
+  showEggChoices();
 }
 
 async function requestMathHelp(mode) {
@@ -334,4 +381,5 @@ document.querySelector("#show-hint").addEventListener("click", () => {
 practiceInput.addEventListener("keydown", event => { if (event.key === "Enter") checkPracticeAnswer(); });
 gameSubmit.addEventListener("click", checkGameAnswer);
 gameReplay.addEventListener("click", startGame);
+gameEggChoices.forEach(choice => choice.addEventListener("click", chooseGamePath));
 gameAnswerInput.addEventListener("keydown", event => { if (event.key === "Enter") checkGameAnswer(); });

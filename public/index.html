@@ -63,9 +63,18 @@
       <div class="game-card" id="game-card" hidden>
         <p class="eyebrow">Streak reward</p>
         <h3>Number Dash</h3>
-        <p class="game-intro">You got three questions right! Solve three quick questions to win the game.</p>
-        <p class="game-question" id="game-question"></p>
-        <div class="game-input-row"><input id="game-answer" inputmode="numeric" placeholder="Type your answer" aria-label="Your game answer"><button class="practice-button check-button" id="game-submit" type="button">Check game answer</button><button class="practice-button hint-button" id="game-replay" type="button" hidden>Replay game</button></div>
+        <p class="game-intro">Pick an egg path. When your egg lands on a number, solve the math question it finds.</p>
+        <div class="game-choice-box" id="game-choice-box">
+          <p class="game-choice-label" id="game-choice-label">Choose a way to go:</p>
+          <div class="egg-row" role="group" aria-label="Choose an egg path">
+            <button class="egg-choice" data-egg="0" type="button"><span class="egg-shape" aria-hidden="true"></span><strong>Left path</strong></button>
+            <button class="egg-choice" data-egg="1" type="button"><span class="egg-shape" aria-hidden="true"></span><strong>Middle path</strong></button>
+            <button class="egg-choice" data-egg="2" type="button"><span class="egg-shape" aria-hidden="true"></span><strong>Right path</strong></button>
+          </div>
+        </div>
+        <p class="game-path-status" id="game-path-status" role="status" aria-live="polite"></p>
+        <p class="game-question" id="game-question" hidden></p>
+        <div class="game-input-row" id="game-input-row" hidden><input id="game-answer" inputmode="numeric" placeholder="Type your answer" aria-label="Your game answer"><button class="practice-button check-button" id="game-submit" type="button">Check game answer</button><button class="practice-button hint-button" id="game-replay" type="button" hidden>Replay game</button></div>
         <p class="game-result" id="game-result" role="status" aria-live="polite"></p>
       </div>
     </section>
